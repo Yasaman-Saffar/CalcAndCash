@@ -1,4 +1,6 @@
-export function createSocket(url, onMessage) {
+export function createSocket(path, onMessage) {
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const url = `${protocol}//${window.location.host}${path}`;
     let socket;
 
     function connect() {

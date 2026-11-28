@@ -32,6 +32,9 @@ class NotificationConsumer(AsyncJsonWebsocketConsumer):
         await self.accept()
         
     async def disconnect(self, close_code):
+        if self.group_name is None:
+            return
+
         await self.channel_layer.group_discard(
             self.group_name,
             self.channel_name
