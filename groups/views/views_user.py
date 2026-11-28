@@ -5,6 +5,7 @@ from django.views.generic import CreateView, View, UpdateView, DeleteView, Templ
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.shortcuts import get_object_or_404
+from django.db import transaction
 from django.db.models import Q
 
 from ..models import ContestGroup, GroupMembership, GroupInvitation, GroupActivity
@@ -265,8 +266,17 @@ class GroupSolveQuestions(PermissionRequiredMixin, UpdateView):
         group = self.request.user.profile.group
         return super().get_queryset().filter(account__group=group, is_active=True)
     
+    @transaction.atomic
     def form_valid(self, form):
-        gquestion_obj = form.save()
+        gquestion_obj = get_object_or_404(
+            self.get_queryset().select_for_update(of=("self",)),
+            pk=self.object.pk,
+        )
+        if gquestion_obj.is_solved:
+            return redirect('group-questions')
+
+        gquestion_obj.group_answer = form.cleaned_data['group_answer']
+        gquestion_obj.save(update_fields=['group_answer'])
         tp = TransactionProcessor(self.request.user.profile.group)
         
         try:
