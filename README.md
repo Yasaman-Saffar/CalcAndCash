@@ -103,16 +103,30 @@ You must have an active SMS service account and use the API URL and sender numbe
 docker compose up -d --build
 ```
 
-### 4. Apply database migrations
+Compose waits for PostgreSQL to accept TCP connections, then runs the one-shot
+`migrate` service. Celery Beat starts after migrations succeed.
 
-```bash
-docker compose run --rm web python manage.py migrate
-```
-
-### 5. Open the application
+### 4. Open the application
 
 The application is available at:
 
 ```text
 http://localhost:8000
 ```
+
+## Serving collected static files
+
+The default development setup serves static files through Daphne's Django
+runserver. To run with `DEBUG=False` and serve collected files through Nginx, use
+the optional Compose overlay:
+
+```bash
+docker compose -f compose.yaml -f compose.static.yaml up -d --build
+```
+
+The `collectstatic` service writes to `/app/staticfiles`. Nginx reads that volume
+at `/static/` and forwards application HTTP and WebSocket requests to Daphne.
+The proxy listens at `127.0.0.1:8080` by default. Set `STATIC_PROXY_HOST` or
+`STATIC_PROXY_PORT` to change the bind address or port, and include the public
+hostname in `ALLOWED_HOSTS`. Configure TLS for public
+deployments and serve user uploads separately according to your deployment.

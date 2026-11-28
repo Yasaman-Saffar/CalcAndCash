@@ -5,3 +5,4 @@ __pycache__/
 *.bat
 commands.txt
 media/
+staticfiles/
