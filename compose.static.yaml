@@ -9,19 +9,19 @@ services:
     build: .
     command: python manage.py collectstatic --noinput
     env_file:
-      - .env
+      - .env.demo
     environment:
       DEBUG: "False"
     volumes:
-      - collected_static:/app/staticfiles
+      - demo_collected_static:/app/staticfiles
 
   proxy:
     image: nginx:stable-alpine
     ports:
-      - "${STATIC_PROXY_HOST:-127.0.0.1}:${STATIC_PROXY_PORT:-8080}:80"
+      - "${STATIC_PROXY_HOST:-127.0.0.1}:${STATIC_PROXY_PORT:-8081}:80"
     volumes:
       - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      - collected_static:/srv/static:ro
+      - demo_collected_static:/srv/static:ro
     depends_on:
       web:
         condition: service_started
@@ -29,4 +29,4 @@ services:
         condition: service_completed_successfully
 
 volumes:
-  collected_static:
+  demo_collected_static:

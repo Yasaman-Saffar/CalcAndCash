@@ -1,7 +1,9 @@
 .git
 .gitignore
 .env
+.env.demo
 venv
 .venv
 __pycache__
 staticfiles/
+media/

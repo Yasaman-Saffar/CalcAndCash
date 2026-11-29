@@ -13,22 +13,28 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+load_dotenv(BASE_DIR / ".env.demo")
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv("SECRET_KEY")
+SECRET_KEY = os.getenv("DEMO_SECRET_KEY", "")
+if len(SECRET_KEY) < 50 or SECRET_KEY.startswith("replace-"):
+    raise ImproperlyConfigured("Set a separate randomly generated DEMO_SECRET_KEY.")
+
+SESSION_COOKIE_NAME = "calcandcash_demo_sessionid"
+CSRF_COOKIE_NAME = "calcandcash_demo_csrftoken"
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "*").split(",")
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
 
 # Application definition
@@ -111,12 +117,16 @@ ASGI_APPLICATION = "Core.asgi.application"
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+if (os.getenv("DB_NAME"), os.getenv("DB_USER"), os.getenv("DB_HOST"),
+        os.getenv("DB_PORT")) != ("calcandcash_demo", "calcandcash_demo", "db", "5432"):
+    raise ImproperlyConfigured("The demo requires its own Compose PostgreSQL service and role.")
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": os.getenv("DB_NAME"),
         "USER": os.getenv("DB_USER"),
-        "PASSWORD": os.getenv("DB_PASSWORD"),
+        "PASSWORD": os.getenv("DEMO_DB_PASSWORD"),
         "HOST": os.getenv("DB_HOST"),
         "PORT": os.getenv("DB_PORT"),
     }
@@ -182,7 +192,8 @@ AUTH_USER_MODEL = 'accounts.CustomUser'
 ACCOUNT_SIGNUP_FIELDS = ['phone*', 'password1*', 'password2*']
 
 ACCOUNT_LOGIN_METHODS = {'phone'}
-ACCOUNT_LOGIN_BY_CODE_ENABLED = True
+ACCOUNT_LOGIN_BY_CODE_ENABLED = False
+ACCOUNT_PHONE_VERIFICATION_ENABLED = False
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'account_login'
 
@@ -199,7 +210,6 @@ DEFAULT_FROM_EMAIL = os.getenv('EMAIL_HOST_USER')
 
 ACCOUNT_ADAPTER = 'accounts.adapter.CustomDefaultAccountAdapter'
 
-ACCOUNT_PHONE_VERIFICATION_TIMEOUT = 120
 ###########################################
 
 
@@ -213,6 +223,18 @@ MESSAGE_TAGS = {
 }
 
 import redis
+
+demo_redis_settings = {
+    "REDIS_HOST": "redis",
+    "REDIS_OTP_URL": "redis://redis:6379/0",
+    "CHANNEL_REDIS_URL": "redis://redis:6379/1",
+    "CACHE_REDIS_URL": "redis://redis:6379/2",
+    "CELERY_BROKER_URL": "redis://redis:6379/3",
+    "CELERY_RESULT_BACKEND": "redis://redis:6379/4",
+}
+if any(os.getenv(name) != value for name, value in demo_redis_settings.items()):
+    raise ImproperlyConfigured("The demo requires its own Compose Redis service.")
+
 REDIS_OTP = redis.from_url(
     os.getenv("REDIS_OTP_URL"),
     decode_responses=True,
@@ -242,6 +264,3 @@ CELERY_BEAT_MAX_LOOP_INTERVAL = 5
 
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL")
 CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND")
-
-SMS_API_URL = os.getenv("SMS_API_URL")
-SMS_FROM_NUMBER = os.getenv("SMS_FROM_NUMBER")

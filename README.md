@@ -1,132 +1,113 @@
-# CalcAndCash
+# CalcAndCash standalone demo
 
-**CalcAndCash** is a mathematics and economics competition platform designed to challenge users' analytical thinking, mathematical reasoning, and economic decision-making skills.
+CalcAndCash is a team competition about mathematics, strategy, and managing
+virtual assets. The demo includes question solving and trading, a marketplace,
+scheduled contest events, and live rankings and notifications.
 
-The project originated from an earlier mathematics competition platform and it provides a competitive environment where participants can join contests, manage virtual assets, interact with other users, and receive real-time updates throughout the competition.
+## Set up a fresh demo
 
-# Features
+Use Docker with the Docker Compose plugin. The environment setup command also
+uses OpenSSL. Open the extracted demo source directory or a checkout of
+`demo/no-otp` and run the commands from its root. The demo starts from an empty
+database and comes with its own Compose project, PostgreSQL volume, and Redis
+service.
 
-- OTP authentication via SMS
-- Real-time competition management
-- Real-time notifications using WebSockets
-- Live leaderboard updates
-- Mathematical and economic challenges
-- Virtual banking and asset management system
-- User profiles and ranking system
-- Group creation and management
-- Scheduled contests and automated tasks
-- OTP authentication
-- Staff management panel
-- Contest control dashboard
-- Inflation announcements and event broadcasting
-- Background task processing with Celery
-- Redis-powered messaging and caching
+### 1. Create the local environment
 
-# Technology Stack
+If `.env.demo` already exists, keep it. For a new installation:
 
-**Backend**
-
-- Python
-- Django
-- Django Channels
-- Celery
-- PostgreSQL
-- Redis
-
-**Frontend**
-
-- HTML
-- CSS
-- JavaScript
-- Bootstrap
-
-**Infrastructure**
-
-- Docker
-- Docker Compose
-
-**External Services**
-
-- SMS Gateway for OTP verification
-
-# Architecture
-
-The project follows a real-time architecture built on Django Channels and Redis.
-
-- Django handles HTTP requests and business logic.
-- Channels provides WebSocket support.
-- Redis acts as the channel layer and task broker.
-- Celery and Celery Beat execute background and scheduled tasks.
-- PostgreSQL stores application data.
-  This architecture enables real-time updates for notifications, contests, and leaderboard changes without requiring page refreshes.
-
-The application is containerized with Docker, while Docker Compose manages the application services and their dependencies.
-
-# Running with Docker
-
-## Prerequisites
-
-Install:
-
-- Docker
-- Docker Compose
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Yasaman-Saffar/CalcAndCash.git
-cd CalcAndCash
+```sh
+(
+  set -eC
+  umask 077
+  demo_key=$(openssl rand -hex 32)
+  demo_db_password=$(openssl rand -hex 32)
+  sed \
+    -e "s/replace-with-a-new-random-demo-secret-key/$demo_key/" \
+    -e "s/replace-with-a-new-demo-database-password/$demo_db_password/" \
+    .env.demo.example > .env.demo
+)
 ```
 
-### 2. Configure environment variables
+`.env.demo.example` contains every required setting. Git and the Docker build
+context exclude `.env.demo`. Keep the generated file with the installation and
+share the example with recipients. A source-only distribution should exclude
+Git metadata, local environment files, uploaded media, and database exports.
+Each recipient generates their own credentials and starts with a fresh volume.
 
-Create your local `.env` file from the provided example:
+| Variables | Purpose |
+|---|---|
+| `DEMO_SECRET_KEY`, `DEMO_DB_PASSWORD` | Separate random Django signing key and PostgreSQL password. Keep the same values when restarting the existing installation. |
+| `DEBUG`, `ALLOWED_HOSTS` | Local development mode and permitted HTTP hosts. The defaults cover localhost. |
+| `DB_NAME`, `DB_USER`, `DB_HOST`, `DB_PORT` | The demo database, role, and internal PostgreSQL address. Keep the example values for Compose. |
+| `REDIS_HOST`, `REDIS_OTP_URL`, `CHANNEL_REDIS_URL`, `CACHE_REDIS_URL`, `CELERY_BROKER_URL`, `CELERY_RESULT_BACKEND` | Internal Redis addresses for rankings, trade codes, WebSockets, cache, and Celery. Keep the example values for Compose. |
+| `STATIC_PROXY_HOST`, `STATIC_PROXY_PORT` | Optional Nginx overlay bind address and port. |
+| `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | Optional demo Gmail SMTP settings for email verification and password reset links. Signup and login work with these unset. |
 
-```bash
-cp .env.example .env
+### 2. Build and start
+
+```sh
+docker compose --env-file .env.demo up -d --build
+docker compose --env-file .env.demo ps -a
 ```
 
-Update the values in `.env` with your local credentials and configuration.
+Once PostgreSQL is healthy, the one-shot `migrate` service applies the schema.
+Celery Beat starts after that job exits with code 0. Open
+`http://127.0.0.1:8001` once the web service is running.
 
-OTP authentication requires an SMS gateway/provider. Configure your own SMS service credentials in .env:
+### 3. Register and sign in
 
-```bash
-SMS_API_URL=your_sms_api_url
-SMS_FROM_NUMBER=your_sms_sender_number
+- Player signup is at `/accounts/signup/`. Staff signup is at
+  `/accounts/staff-signup/` and grants demo staff access.
+- Choose a synthetic phone-formatted identifier such as `00000000001` and a
+  unique demo password. Use separate identifiers for player and staff accounts.
+  Complete the profile with synthetic information.
+- Use that identifier and password at `/accounts/login/` and the dashboard's
+  **Logout** action to sign out. The identifier stays fixed in the demo.
+- Account signup and login need no phone verification or SMS provider. The
+  question trade OTP still arrives in the buyer's in-app notifications.
+
+### 4. Create a superuser and set up a contest
+
+```sh
+docker compose --env-file .env.demo exec web python manage.py createsuperuser
 ```
 
-You must have an active SMS service account and use the API URL and sender number provided by your SMS provider.
+Enter a separate synthetic phone-formatted identifier and a password when
+prompted, then sign in at `/admin/`. For a playable contest in a new database,
+create a bank account with **Is bank** selected and no group, a difficulty level,
+at least one question, and a time control with a contest duration. Add items and
+scheduled economic events as needed. Start the contest from the superuser's staff
+dashboard. Players can create groups and enter the marketplace when the contest
+is running.
 
-### 3. Build and start the containers
+## Run on a private deployment
 
-```bash
-docker compose up -d --build
+The default Compose setup uses Daphne's development server. The optional Nginx
+overlay runs Daphne with `DEBUG=False`, collects static assets into a dedicated
+volume, serves them through Nginx, and proxies HTTP and WebSockets.
+
+```sh
+docker compose --env-file .env.demo -f compose.yaml -f compose.static.yaml up -d --build
+docker compose --env-file .env.demo -f compose.yaml -f compose.static.yaml ps -a
 ```
 
-Compose waits for PostgreSQL to accept TCP connections, then runs the one-shot
-`migrate` service. Celery Beat starts after migrations succeed.
+The overlay listens at `http://127.0.0.1:8081` by default. Use loopback or a
+trusted private network. The staff signup page is reachable by anyone who can
+reach the demo. For remote access, put the demo behind a private authenticated
+gateway or VPN and configure TLS, Django proxy settings, and `ALLOWED_HOSTS` for
+that deployment. Configure uploaded media separately if the deployment uses it.
 
-### 4. Open the application
+Run the automated suite and check migrations from either configuration:
 
-The application is available at:
-
-```text
-http://localhost:8000
+```sh
+docker compose --env-file .env.demo exec -T web python manage.py test
+docker compose --env-file .env.demo exec -T web python manage.py migrate --check
 ```
 
-## Serving collected static files
+Include the same `-f` options when managing the overlay. To stop the services
+while retaining the PostgreSQL volume:
 
-The default development setup serves static files through Daphne's Django
-runserver. To run with `DEBUG=False` and serve collected files through Nginx, use
-the optional Compose overlay:
-
-```bash
-docker compose -f compose.yaml -f compose.static.yaml up -d --build
+```sh
+docker compose --env-file .env.demo stop
 ```
-
-The `collectstatic` service writes to `/app/staticfiles`. Nginx reads that volume
-at `/static/` and forwards application HTTP and WebSocket requests to Daphne.
-The proxy listens at `127.0.0.1:8080` by default. Set `STATIC_PROXY_HOST` or
-`STATIC_PROXY_PORT` to change the bind address or port, and include the public
-hostname in `ALLOWED_HOSTS`. Configure TLS for public
-deployments and serve user uploads separately according to your deployment.
