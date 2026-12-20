@@ -24,30 +24,41 @@ The project originated from an earlier mathematics competition platform and it p
 
 # Screenshots
 
+*Click on any screenshot to view it in full size.*
+
 ## Player Interface
 
 ### Team Dashboard
-![Team Dashboard](docs/screenshots/GroupDashboard.webp)
+
+[![Team Dashboard](docs/screenshots/GroupDashboard.png)](docs/screenshots/GroupDashboard.png)
 
 <table>
   <tr>
-    <td align="center">
+    <td align="center" width="50%">
       <b>Item Marketplace</b><br>
-      <img src="docs/screenshots/BuyI2.webp" width="100%">
+      <a href="docs/screenshots/BuyI2.png">
+        <img src="docs/screenshots/BuyI2.png" width="100%">
+      </a>
     </td>
-    <td align="center">
+    <td align="center" width="50%">
       <b>Question Store</b><br>
-      <img src="docs/screenshots/BuyQ.webp" width="100%">
+      <a href="docs/screenshots/BuyQ.png">
+        <img src="docs/screenshots/BuyQ.png" width="100%">
+      </a>
     </td>
   </tr>
   <tr>
-    <td align="center">
+    <td align="center" width="50%">
       <b>Asset Collection</b><br>
-      <img src="docs/screenshots/GroupI.webp" width="100%">
+      <a href="docs/screenshots/GroupI.png">
+        <img src="docs/screenshots/GroupI.png" width="100%">
+      </a>
     </td>
-    <td align="center">
+    <td align="center" width="50%">
       <b>Group Questions</b><br>
-      <img src="docs/screenshots/GroupQ.webp" width="100%">
+      <a href="docs/screenshots/GroupQ.png">
+        <img src="docs/screenshots/GroupQ.png" width="100%">
+      </a>
     </td>
   </tr>
 </table>
@@ -55,33 +66,43 @@ The project originated from an earlier mathematics competition platform and it p
 ## Staff Interface
 
 ### Contest Management Dashboard
-![Staff Dashboard](docs/screenshots/StaffDashboard.webp)
+
+[![Staff Dashboard](docs/screenshots/StaffDashboard.png)](docs/screenshots/StaffDashboard.png)
 
 <table>
   <tr>
-    <td align="center">
+    <td align="center" width="50%">
       <b>Questions Management</b><br>
-      <img src="docs/screenshots/QListStaff.webp" width="100%">
+      <a href="docs/screenshots/QListStaff.png">
+        <img src="docs/screenshots/QListStaff.png" width="100%">
+      </a>
     </td>
-    <td align="center">
+    <td align="center" width="50%">
       <b>Create New Question</b><br>
-      <img src="docs/screenshots/CreateQuestion.webp" width="100%">
+      <a href="docs/screenshots/CreateQuestion.png">
+        <img src="docs/screenshots/CreateQuestion.png" width="100%">
+      </a>
     </td>
   </tr>
   <tr>
-    <td align="center">
+    <td align="center" width="50%">
       <b>Groups Management</b><br>
-      <img src="docs/screenshots/GroupListStaff.webp" width="100%">
+      <a href="docs/screenshots/GroupListStaff.png">
+        <img src="docs/screenshots/GroupListStaff.png" width="100%">
+      </a>
     </td>
-    <td align="center">
+    <td align="center" width="50%">
       <b>Group Details</b><br>
-      <img src="docs/screenshots/EachGroupStaff.webp" width="100%">
+      <a href="docs/screenshots/EachGroupStaff.png">
+        <img src="docs/screenshots/EachGroupStaff.png" width="100%">
+      </a>
     </td>
   </tr>
 </table>
 
 ### Items Management
-![Items Management](docs/screenshots/ItemListStaff.webp)
+
+[![Items Management](docs/screenshots/ItemListStaff.png)](docs/screenshots/ItemListStaff.png)
 
 # Technology Stack
 
