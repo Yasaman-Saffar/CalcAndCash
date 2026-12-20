@@ -30,34 +30,34 @@ The project originated from an earlier mathematics competition platform and it p
 
 ### Team Dashboard
 
-[![Team Dashboard](docs/screenshots/GroupDashboard.png)](docs/screenshots/GroupDashboard.png)
+[![Team Dashboard](docs/screenshots/GroupDashboard.PNG)](docs/screenshots/GroupDashboard.PNG)
 
 <table>
   <tr>
     <td align="center" width="50%">
       <b>Item Marketplace</b><br>
-      <a href="docs/screenshots/BuyI2.png">
-        <img src="docs/screenshots/BuyI2.png" width="100%">
+      <a href="docs/screenshots/BuyI2.PNG">
+        <img src="docs/screenshots/BuyI2.PNG" width="100%">
       </a>
     </td>
     <td align="center" width="50%">
       <b>Question Store</b><br>
-      <a href="docs/screenshots/BuyQ.png">
-        <img src="docs/screenshots/BuyQ.png" width="100%">
+      <a href="docs/screenshots/BuyQ.PNG">
+        <img src="docs/screenshots/BuyQ.PNG" width="100%">
       </a>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <b>Asset Collection</b><br>
-      <a href="docs/screenshots/GroupI.png">
-        <img src="docs/screenshots/GroupI.png" width="100%">
+      <a href="docs/screenshots/GroupI.PNG">
+        <img src="docs/screenshots/GroupI.PNG" width="100%">
       </a>
     </td>
     <td align="center" width="50%">
       <b>Group Questions</b><br>
-      <a href="docs/screenshots/GroupQ.png">
-        <img src="docs/screenshots/GroupQ.png" width="100%">
+      <a href="docs/screenshots/GroupQ.PNG">
+        <img src="docs/screenshots/GroupQ.PNG" width="100%">
       </a>
     </td>
   </tr>
@@ -67,34 +67,34 @@ The project originated from an earlier mathematics competition platform and it p
 
 ### Contest Management Dashboard
 
-[![Staff Dashboard](docs/screenshots/StaffDashboard.png)](docs/screenshots/StaffDashboard.png)
+[![Staff Dashboard](docs/screenshots/StaffDashboard.PNG)](docs/screenshots/StaffDashboard.PNG)
 
 <table>
   <tr>
     <td align="center" width="50%">
       <b>Questions Management</b><br>
-      <a href="docs/screenshots/QListStaff.png">
-        <img src="docs/screenshots/QListStaff.png" width="100%">
+      <a href="docs/screenshots/QListStaff.PNG">
+        <img src="docs/screenshots/QListStaff.PNG" width="100%">
       </a>
     </td>
     <td align="center" width="50%">
       <b>Create New Question</b><br>
-      <a href="docs/screenshots/CreateQuestion.png">
-        <img src="docs/screenshots/CreateQuestion.png" width="100%">
+      <a href="docs/screenshots/CreateQuestion.PNG">
+        <img src="docs/screenshots/CreateQuestion.PNG" width="100%">
       </a>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <b>Groups Management</b><br>
-      <a href="docs/screenshots/GroupListStaff.png">
-        <img src="docs/screenshots/GroupListStaff.png" width="100%">
+      <a href="docs/screenshots/GroupListStaff.PNG">
+        <img src="docs/screenshots/GroupListStaff.PNG" width="100%">
       </a>
     </td>
     <td align="center" width="50%">
       <b>Group Details</b><br>
-      <a href="docs/screenshots/EachGroupStaff.png">
-        <img src="docs/screenshots/EachGroupStaff.png" width="100%">
+      <a href="docs/screenshots/EachGroupStaff.PNG">
+        <img src="docs/screenshots/EachGroupStaff.PNG" width="100%">
       </a>
     </td>
   </tr>
@@ -102,7 +102,7 @@ The project originated from an earlier mathematics competition platform and it p
 
 ### Items Management
 
-[![Items Management](docs/screenshots/ItemListStaff.png)](docs/screenshots/ItemListStaff.png)
+[![Items Management](docs/screenshots/ItemListStaff.PNG)](docs/screenshots/ItemListStaff.PNG)
 
 # Technology Stack
 
