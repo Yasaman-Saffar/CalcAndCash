@@ -22,6 +22,67 @@ The project originated from an earlier mathematics competition platform and it p
 - Background task processing with Celery
 - Redis-powered messaging and caching
 
+# Screenshots
+
+## Player Interface
+
+### Team Dashboard
+![Team Dashboard](docs/screenshots/GroupDashboard.webp)
+
+<table>
+  <tr>
+    <td align="center">
+      <b>Item Marketplace</b><br>
+      <img src="docs/screenshots/BuyI2.webp" width="100%">
+    </td>
+    <td align="center">
+      <b>Question Store</b><br>
+      <img src="docs/screenshots/BuyQ.webp" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>Asset Collection</b><br>
+      <img src="docs/screenshots/GroupI.webp" width="100%">
+    </td>
+    <td align="center">
+      <b>Group Questions</b><br>
+      <img src="docs/screenshots/GroupQ.webp" width="100%">
+    </td>
+  </tr>
+</table>
+
+## Staff Interface
+
+### Contest Management Dashboard
+![Staff Dashboard](docs/screenshots/StaffDashboard.webp)
+
+<table>
+  <tr>
+    <td align="center">
+      <b>Questions Management</b><br>
+      <img src="docs/screenshots/QListStaff.webp" width="100%">
+    </td>
+    <td align="center">
+      <b>Create New Question</b><br>
+      <img src="docs/screenshots/CreateQuestion.webp" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>Groups Management</b><br>
+      <img src="docs/screenshots/GroupListStaff.webp" width="100%">
+    </td>
+    <td align="center">
+      <b>Group Details</b><br>
+      <img src="docs/screenshots/EachGroupStaff.webp" width="100%">
+    </td>
+  </tr>
+</table>
+
+### Items Management
+![Items Management](docs/screenshots/ItemListStaff.webp)
+
 # Technology Stack
 
 **Backend**
