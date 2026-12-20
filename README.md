@@ -50,8 +50,8 @@ The project originated from an earlier mathematics competition platform and it p
   <tr>
     <td align="center" width="50%">
       <b>Asset Collection</b><br>
-      <a href="docs/screenshots/GroupI.PNG">
-        <img src="docs/screenshots/GroupI.PNG" width="100%">
+      <a href="docs/screenshots/GroupI.png">
+        <img src="docs/screenshots/GroupI.png" width="100%">
       </a>
     </td>
     <td align="center" width="50%">
